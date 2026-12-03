@@ -4,9 +4,9 @@ import { userServices } from "./user.service";
 
 const createUser = async (req: Request, res: Response) => {
     // console.log(req.body);
-    const { name, email } = req.body;
+    // const { name, email, password } = req.body;
     try {
-        const result = await userServices.createUser(name, email)
+        const result = await userServices.createUser(req.body);
         // const result = await pool.query(`INSERT INTO users(name, email) VALUES($1, $2) RETURNING *`, [name, email]);
         // console.log(result.rows[0]);
         // res.send({message:"data inserted"})
